@@ -910,6 +910,64 @@ function checkRule(rule, text) {
   return problems;
 }
 
+/**
+ * §6/§2.1's performance language, checked against the record that carries it (#286).
+ *
+ * A CI tally is refused above because nothing in a checkout can re-derive it. A benchmark median is the
+ * opposite case and gets the opposite rule: `benchmarks/latest.json` is committed, so a median quoted in prose
+ * *can* be checked — against the record's own sentence. This is the drift it exists for, measured 2026-11-12:
+ * ROADMAP said "a median 110 ms of five samples (103–116 ms) … measured 2026-10-13" while the tracked record
+ * read `median 174 ms of 5 samples (144–227 ms)` with `ranAt` 2026-10-28 — a figure from a run the record had
+ * since replaced, which reads exactly like a live one, and profile C's frame peak was 33.3 against the record's
+ * 33.4. So a quoted median must appear verbatim in some measure's `detail`, and the prose must carry the
+ * record's own `ranAt` date, which makes re-running the bench without updating the sentence a failure rather
+ * than a silently mis-dated claim.
+ *
+ * The scope is deliberately that one phrase shape, and deliberately not "every number in the paragraph". PRD is
+ * locked and its bar — 60 FPS, sub-100 ms cold page, no frame over 16.7 ms — is a *target* the record does not
+ * meet (cold page p50 174 ms, frame max 16.8/33.4 ms, and no frame *rate* instrument at all, because headless
+ * has no vsync). A gate that refused prose for disagreeing with the bar would redden on the locked spec; the
+ * miss is FR-49's row's to carry in its own words, and amending the bar is the owner's (#298). The historical
+ * 38–55 ms baseline §6.2 itself calls "not release evidence" is left alone for the same reason.
+ */
+const MEDIAN_QUOTE = /median\s+[\d.]+\s*ms\s+of\s+\w+\s+samples(?:\s*\([^)]*\))?/gi;
+
+function checkBenchmarkQuotes(roadmapText) {
+  if (roadmapText === null) return [];
+  const record = JSON.parse(read('benchmarks/latest.json'));
+  const details = (record.profiles ?? [])
+    .flatMap((profile) => (profile.measures ?? []).map((measure) => measure.detail ?? ''))
+    .map((detail) => detail.replace(/\s+/g, ' '));
+  const prose = roadmapText.replace(STATUS_BLOCK, '');
+  const problems = [];
+  const quotes = [...prose.matchAll(MEDIAN_QUOTE)].map((match) => match[0].replace(/\s+/g, ' '));
+
+  // A pattern that matches nothing passes a ban vacuously, so the absence is itself a refusal: either the
+  // performance paragraph lost its figure or the phrase was reworded out of this rule's reach.
+  if (quotes.length === 0) {
+    problems.push(
+      'ROADMAP.md quotes no benchmark median, so nothing is being checked here — either the performance ' +
+        'paragraph lost its figure or the "median N ms of K samples" phrase was reworded (#286).',
+    );
+  }
+  for (const quote of quotes) {
+    if (!details.some((detail) => detail.includes(quote))) {
+      problems.push(
+        `ROADMAP.md quotes "${quote}", which no measure in benchmarks/latest.json states. A median in prose is a ` +
+          "copy of the record's own sentence or it is a number from a run the record has since replaced (#286).",
+      );
+    }
+  }
+  const ranAt = (record.environment?.ranAt ?? '').slice(0, 10);
+  if (ranAt && !prose.includes(ranAt)) {
+    problems.push(
+      `ROADMAP.md does not carry benchmarks/latest.json's own ranAt date (${ranAt}), so the medians it quotes ` +
+        'have no vintage and a re-run of the bench leaves the prose silently mis-dated (#286).',
+    );
+  }
+  return problems;
+}
+
 function audit() {
   const cache = new Map();
   const textFor = (file) => {
@@ -927,6 +985,7 @@ function audit() {
   return [
     ...RULES.flatMap((rule) => checkRule(rule, textFor(rule.file))),
     ...checkProhibited(textOrNull),
+    ...checkBenchmarkQuotes(textOrNull('ROADMAP.md')),
     ...checkEngineAxis(textFor('.github/workflows/ci.yml')),
     ...checkLockMirror(),
     ...checkSizeFigures(sizeState),

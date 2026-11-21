@@ -50,64 +50,64 @@ certified on this machine at all.
 
 | FR | Requirement | State | Evidence kinds | Gaps | Leading gap |
 | --- | --- | --- | :---: | :---: | --- |
-| `FR-01` | Input Flexibility | **met** | 5/5 | 0 | — |
-| `FR-02` | Worker Configuration | **met** | 5/5 | 0 | — |
-| `FR-03` | Password Protection | **met** | 4/5 | 0 | — |
-| `FR-04` | Cancellation Safety | **met** | 5/5 | 0 | — |
-| `FR-05` | Viewport Virtualization | **met** | 5/5 | 0 | — |
-| `FR-06` | Responsive Zoom Modes | **met** | 5/5 | 0 | — |
-| `FR-07` | High-DPI Adaptation | **met** | 5/5 | 0 | — |
-| `FR-08` | Page Layouts | **met** | 5/5 | 0 | — |
-| `FR-09` | Rotation | **met** | 5/5 | 0 | — |
-| `FR-10` | Outline | **met** | 5/5 | 0 | — |
-| `FR-11` | Thumbnails | **met** | 5/5 | 0 | — |
-| `FR-12` | Jump-to-Page | **met** | 5/5 | 0 | — |
-| `FR-13` | Text Indexing | **met** | 5/5 | 0 | — |
-| `FR-14` | Match Highlighting | **met** | 5/5 | 0 | — |
-| `FR-15` | Search Controls | **met** | 5/5 | 0 | — |
-| `FR-16` | AcroForm Support | **met** | 5/5 | 0 | — |
-| `FR-17` | Form Data Sync | **met** | 4/5 | 0 | — |
-| `FR-18` | Annotations: View | **met** | 5/5 | 0 | — |
-| `FR-19` | High-Fidelity Printing | **met** | 5/5 | 0 | — |
-| `FR-20` | Document Download | **met** | 4/5 | 0 | — |
-| `FR-21` | Opt-In Feature Registration | **met** | 5/5 | 0 | — |
-| `FR-22` | Per-Feature Stylesheets | **met** | 5/5 | 0 | — |
-| `FR-23` | Enforced Size Boundary | **met** | 5/5 | 0 | — |
-| `FR-24` | Optional-Content Layers | **met** | 5/5 | 0 | — |
-| `FR-25` | Embedded Files | **met** | 4/5 | 0 | — |
-| `FR-26` | Replaceable Find Strategy | **met** | 5/5 | 0 | — |
-| `FR-27` | Search Depth | **met** | 5/5 | 0 | — |
-| `FR-28` | Composed Shell, Labels, Events, Locales & Shell Affordances | **met** | 5/5 | 0 | — |
-| `FR-29` | Annotation Authoring | **met** | 5/5 | 0 | — |
-| `FR-30` | Page Authoring | **met** | 4/5 | 0 | — |
-| `FR-31` | True Flattening | **met** | 4/5 | 0 | — |
-| `FR-32` | Visual Signing | **met** | 4/5 | 0 | — |
-| `FR-33` | XFA Display, Save Refused | **met** | 5/5 | 0 | — |
-| `FR-34` | Network Contract | **met** | 4/5 | 0 | — |
-| `FR-35` | Bounded Retries | **met** | 4/5 | 0 | — |
-| `FR-36` | Cancellation Tokens | **met** | 4/5 | 0 | — |
-| `FR-37` | Published State Models | **met** | 4/5 | 0 | — |
-| `FR-38` | Source Utilities | **met** | 4/5 | 0 | — |
-| `FR-39` | Incremental, Viewport-Prioritised Indexing | **met** | 4/5 | 0 | — |
-| `FR-40` | Injectable External Index | **met** | 4/5 | 0 | — |
-| `FR-41` | Dual Module Output | **met** | 5/5 | 0 | — |
-| `FR-42` | Document Merge | **met** | 4/5 | 0 | — |
-| `FR-43` | Structure-Tree Integration | **partial** | 5/5 | 3 | the clause’s consequence — a link announced with the words it is drawn over — is an engine capab… |
-| `FR-44` | High Contrast & Forced Colours | **met** | 5/5 | 0 | — |
-| `FR-45` | WCAG 2.2 AA Conformance | **partial** | 5/5 | 3 | the pass itself has still not been run, and the record now says so in a form a person can sign a… |
-| `FR-46` | SSR-Safe Module Graph | **met** | 5/5 | 0 | — |
-| `FR-47` | Touch & Gesture Handling (v1.0) | **partial** | 5/5 | 1 | the one-finger clause is now measured rather than reasoned about, in one engine: Chromium runs C… |
-| `FR-48` | Browser & Engine Verification Matrices | **partial** | 5/5 | 6 | the browser job runs on the runner on every push to dev, and its readings are recorded here run … |
-| `FR-49` | Benchmark Fixture Suite | **partial** | 5/5 | 4 | profile D's committed harness is a throttled Chromium with a phone-class user agent; §6 also ask… |
-| `FR-50` | Published API Maturity | **met** | 5/5 | 0 | — |
-| `FR-51` | Edge-Case Suite | **met** | 5/5 | 0 | — |
-| `FR-52` | Public API & Export Contract | **partial** | 5/5 | 1 | the /edit, /merge, /features/*, per-feature CSS and /locales/* entries this row classifies as pu… |
-| `FR-53` | Dependency & Engine Contract | **met** | 5/5 | 0 | — |
-| `FR-54` | Stable Error & Cancellation Contract | **met** | 4/5 | 0 | — |
-| `FR-55` | Worker & Source Security Contract | **met** | 5/5 | 0 | — |
-| `FR-56` | Feature Lifecycle Contract | **met** | 5/5 | 0 | — |
-| `FR-57` | Runtime Resource Budget Contract | **met** | 5/5 | 0 | — |
-| `FR-58` | Release Evidence & Consumer Verification | **partial** | 5/5 | 3 | the chain now exists, is guarded, and has run clean on a runner: tag `v1.0.0-rc.1` at commit `1f… |
+| `FR-01` | Input Flexibility | **met** | 5/6 | 0 | — |
+| `FR-02` | Worker Configuration | **met** | 5/6 | 0 | — |
+| `FR-03` | Password Protection | **met** | 4/6 | 0 | — |
+| `FR-04` | Cancellation Safety | **met** | 5/6 | 0 | — |
+| `FR-05` | Viewport Virtualization | **met** | 5/6 | 0 | — |
+| `FR-06` | Responsive Zoom Modes | **met** | 5/6 | 0 | — |
+| `FR-07` | High-DPI Adaptation | **met** | 5/6 | 0 | — |
+| `FR-08` | Page Layouts | **met** | 5/6 | 0 | — |
+| `FR-09` | Rotation | **met** | 5/6 | 0 | — |
+| `FR-10` | Outline | **met** | 5/6 | 0 | — |
+| `FR-11` | Thumbnails | **met** | 5/6 | 0 | — |
+| `FR-12` | Jump-to-Page | **met** | 5/6 | 0 | — |
+| `FR-13` | Text Indexing | **met** | 5/6 | 0 | — |
+| `FR-14` | Match Highlighting | **met** | 5/6 | 0 | — |
+| `FR-15` | Search Controls | **met** | 5/6 | 0 | — |
+| `FR-16` | AcroForm Support | **met** | 5/6 | 0 | — |
+| `FR-17` | Form Data Sync | **met** | 4/6 | 0 | — |
+| `FR-18` | Annotations: View | **met** | 5/6 | 0 | — |
+| `FR-19` | High-Fidelity Printing | **met** | 5/6 | 0 | — |
+| `FR-20` | Document Download | **met** | 4/6 | 0 | — |
+| `FR-21` | Opt-In Feature Registration | **met** | 6/6 | 0 | — |
+| `FR-22` | Per-Feature Stylesheets | **met** | 5/6 | 0 | — |
+| `FR-23` | Enforced Size Boundary | **met** | 5/6 | 0 | — |
+| `FR-24` | Optional-Content Layers | **met** | 5/6 | 0 | — |
+| `FR-25` | Embedded Files | **met** | 4/6 | 0 | — |
+| `FR-26` | Replaceable Find Strategy | **met** | 5/6 | 0 | — |
+| `FR-27` | Search Depth | **met** | 5/6 | 0 | — |
+| `FR-28` | Composed Shell, Labels, Events, Locales & Shell Affordances | **met** | 5/6 | 0 | — |
+| `FR-29` | Annotation Authoring | **met** | 5/6 | 0 | — |
+| `FR-30` | Page Authoring | **met** | 4/6 | 0 | — |
+| `FR-31` | True Flattening | **met** | 4/6 | 0 | — |
+| `FR-32` | Visual Signing | **met** | 4/6 | 0 | — |
+| `FR-33` | XFA Display, Save Refused | **met** | 5/6 | 0 | — |
+| `FR-34` | Network Contract | **met** | 4/6 | 0 | — |
+| `FR-35` | Bounded Retries | **met** | 4/6 | 0 | — |
+| `FR-36` | Cancellation Tokens | **met** | 4/6 | 0 | — |
+| `FR-37` | Published State Models | **met** | 4/6 | 0 | — |
+| `FR-38` | Source Utilities | **met** | 4/6 | 0 | — |
+| `FR-39` | Incremental, Viewport-Prioritised Indexing | **met** | 4/6 | 0 | — |
+| `FR-40` | Injectable External Index | **met** | 4/6 | 0 | — |
+| `FR-41` | Dual Module Output | **met** | 6/6 | 0 | — |
+| `FR-42` | Document Merge | **met** | 4/6 | 0 | — |
+| `FR-43` | Structure-Tree Integration | **partial** | 5/6 | 3 | the clause’s consequence — a link announced with the words it is drawn over — is an engine capab… |
+| `FR-44` | High Contrast & Forced Colours | **met** | 5/6 | 0 | — |
+| `FR-45` | WCAG 2.2 AA Conformance | **partial** | 5/6 | 3 | the pass itself has still not been run, and the record now says so in a form a person can sign a… |
+| `FR-46` | SSR-Safe Module Graph | **met** | 5/6 | 0 | — |
+| `FR-47` | Touch & Gesture Handling (v1.0) | **partial** | 5/6 | 1 | the one-finger clause is now measured rather than reasoned about, in two engines rather than one… |
+| `FR-48` | Browser & Engine Verification Matrices | **partial** | 5/6 | 6 | the browser job runs on the runner on every push to dev, and its readings are recorded here run … |
+| `FR-49` | Benchmark Fixture Suite | **partial** | 5/6 | 4 | profile D's committed harness is a throttled Chromium with a phone-class user agent; §6 also ask… |
+| `FR-50` | Published API Maturity | **met** | 6/6 | 0 | — |
+| `FR-51` | Edge-Case Suite | **met** | 6/6 | 0 | — |
+| `FR-52` | Public API & Export Contract | **partial** | 5/6 | 1 | the /edit, /merge, /features/*, per-feature CSS and /locales/* entries this row classifies as pu… |
+| `FR-53` | Dependency & Engine Contract | **met** | 5/6 | 0 | — |
+| `FR-54` | Stable Error & Cancellation Contract | **met** | 4/6 | 0 | — |
+| `FR-55` | Worker & Source Security Contract | **met** | 5/6 | 0 | — |
+| `FR-56` | Feature Lifecycle Contract | **met** | 5/6 | 0 | — |
+| `FR-57` | Runtime Resource Budget Contract | **met** | 5/6 | 0 | — |
+| `FR-58` | Release Evidence & Consumer Verification | **partial** | 5/6 | 3 | the chain now exists, is guarded, and has run clean on a runner: tag `v1.0.0-rc.1` at commit `1f… |
 
 <!-- FR-EVIDENCE:STATUS:END -->
 
@@ -316,8 +316,35 @@ a missing test**. `sameOriginOrWrapper` built a blob URL for a cross-origin `wor
 revoked it, so a host reloading documents against a CDN worker leaked one URL per load for the lifetime of the
 page; `workerScript` now returns the URL it allocated beside the one it hands the constructor, and `dispose`
 revokes it — not at construction, because the worker's own script fetch reads that URL after the constructor
-returns, which `worker.test.ts` asserts as both halves. What is left of P2 is the performance language and the
-§5.5 prose rules, plus the re-derivation of this file's hand-typed numbers.
+returns, which `worker.test.ts` asserts as both halves.
+
+*Since written (2026-11-12):* the performance language is now gated rather than corrected by hand. `check-docs`
+refuses a `median N ms of K samples` phrase in this file that no measure's `detail` in `benchmarks/latest.json`
+states verbatim, and refuses the file altogether when it stops carrying the record's own `ranAt` date — which is
+the drift this paragraph had in it: it quoted **110 ms of five samples (103–116 ms), measured 2026-10-13** while
+the tracked record read `median 174 ms of 5 samples (144–227 ms)` at `ranAt` 2026-10-28, and profile C's frame
+peak was 33.3 against the record's 33.4. Both counterfactuals were re-injected and both reddened the gate. The
+gate is scoped to that one phrase shape on purpose: PRD is locked and its bar — 60 FPS, sub-100 ms cold page, no
+frame over 16.7 ms — is a *target* the record does not meet, so a rule that refused prose for disagreeing with
+the bar would redden on the specification, and the 38–55 ms baseline §6.2 itself calls "not release evidence" is
+left alone. What the record says instead of the bar stays FR-49's row's to carry.
+
+**§5.5's prose rules were measured and are not gateable as written (#287).** The clause is *"Stable — documented,
+relied on by the shell or by the published docs as the way to do the thing"*, and `api-maturity.json`'s own
+`policy[0]` repeats it. Three attempts to turn it into a scan, each recorded because the first two looked like
+passes: scanning `src/` for every stable name reports **0 orphans** and is vacuous, because the root barrel
+re-exports all 263 and, more fundamentally, every published name is *defined* somewhere under `src/`, so
+"appears in src/" is satisfied by the definition alone and can never fail. Stripping `export { … }` specifier
+lists and re-exports changes nothing — still 0, for the same reason. Asking the decidable question instead —
+does the name appear in a module other than the one that declares it, or in the published docs — reports **68 of
+263** stable names relied on by neither, and reading them shows why the rule cannot be a gate: they are
+overwhelmingly *types* (`FormFieldOption`, `LayoutResult`, `DestinationRef`, `PdfPageProps`,
+`AttachmentsFeatureState`), whose reliance lives in the **consumer's** code, which no scan of this repository can
+see. A gate would therefore either pass on a definition — proving nothing — or refuse 68 names that are
+legitimately stable. So the clause stays prose, and the measurement stays here so the next reader does not spend
+a fourth attempt rediscovering it. The scans were proved non-blind in both directions (`PdfViewer` found in a
+declaration head and not in a reference; `ZzqxNotAName` found nowhere). What is left of P2 is the re-derivation
+of this file's hand-typed numbers.
 
 **P3 — the certifications, none of which is a build step.** The device pass, in the shape the toolchain table
 below describes: serial, because the plan permits one session at a time; recorded in a committed device file
@@ -485,12 +512,13 @@ frames and two to four canvases mounted throughout, and this paragraph then said
 **That figure is not the release evidence, and §6.2 says so in terms:** "the previous informal 38–55 ms
 baseline is retained as historical context but is not release evidence until those fields are recorded". What
 is recorded is `benchmarks/latest.json`, which `npm run bench` writes with the machine, OS, browser, engine,
-fixture hash and date the clause asks for, and its profile A cold page reads **a median 110 ms of five samples
-(103–116 ms)** — i5-14450HX, Windows, chromium 153.0.8010.12, pdfjs-dist 6.3.289, measured 2026-10-13. That is
+fixture hash and date the clause asks for, and its profile A cold page reads **a median 174 ms of 5 samples
+(144–227 ms)** — i5-14450HX, win32, chromium 153.0.8010.12, pdfjs-dist 6.3.289, and the record's own `ranAt` is
+2026-10-28, which is the date to quote because the figure moves when the record is re-run. That is
 above the bar, as it is on every machine that has measured it, and FR-49's row carries the miss in its own
 words rather than rounding it away (a runner read 236 ms). The frame half is weaker than the sentence above it
 claimed, for a reason the record states instead of hiding: headless has no vsync, so no frame *rate* is claimed
-at all, and the frame-gap distribution it does carry peaks at 16.8 ms on profile A and 33.3 ms on profile C.
+at all, and the frame-gap distribution it does carry peaks at 16.8 ms on profile A and 33.4 ms on profile C.
 The miss is reported rather than failed, because §6's rule is that a maximum observed on one device is not a
 promise a slower reader's machine breaks, and because a budget may never disable functionality. So what is owed
 is a quiet machine or an amendment to the bar — **#298** — and an amendment is the owner's, not a docs edit.

@@ -41,6 +41,38 @@ const TEST_FILE = /(\.test\.tsx?|\.spec\.tsx?)$/;
 const GATE_SCRIPT = /^scripts\/[a-z0-9-]+\.mjs$/;
 
 /**
+ * The six evidence kinds §5.7 names, in the order it names them (#306).
+ *
+ * The register modelled five and the published table printed `n/5`, so a row read **5/5** — the shape of a
+ * requirement fully evidenced — while §5.7's sixth kind, *"the packed npm artifact is tested, not only the
+ * repository source"*, was invisible in the one table anybody reads. A denominator that cannot express a
+ * clause is a denominator that hides it.
+ */
+export const EVIDENCE_KINDS = [
+  'implementation',
+  'automated',
+  'acceptance',
+  'documentation',
+  'regressionGuard',
+  'packaging',
+];
+
+/**
+ * The rows §5.7 clause 6 reaches: *"where the FR concerns exports, dependencies, SSR, types, CSS or
+ * tree-shaking"*. Each id carries the reason it is here, because a set with no reasons is a set nobody can
+ * audit — and this one was measured against the alternative before being kept as a judgement. Deriving it from
+ * §4's clause text is worse: a keyword regex named 10 rows, dropped FR-50 and FR-51 (which both cite the packed
+ * artifact today) and picked up FR-07's devicePixelRatio clause, which concerns no artifact at all.
+ */
+export const PACKAGING_REQUIRED = new Map([
+  ['FR-21', 'feature registration is what the published export map is assembled from'],
+  ['FR-41', 'dual ESM/CJS output is a property of the packed artifact, not of `src/`'],
+  ['FR-50', 'maturity tags are published per name, so the tag set is read off the tarball'],
+  ['FR-51', 'the edge-case suite runs over the packed entry points, which is the clause’s own subject'],
+  ['FR-52', 'the export contract *is* the packed export map — §5.7 names "exports" first'],
+]);
+
+/**
  * Read the requirement rows out of the specification. `PRD.md` is the only source of the id set and the titles,
  * because a register that could define its own requirement list is a register that quietly drops one.
  */
@@ -98,7 +130,7 @@ function dominantEnding(text) {
  * generated block keeps the *state*, and `audit()` fails when the two files disagree about it.
  */
 export function renderStatusTable(register) {
-  const kinds = ['implementation', 'automated', 'acceptance', 'documentation', 'regressionGuard'];
+  const kinds = EVIDENCE_KINDS;
   const rows = Object.entries(register.requirements)
     .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
     .map(([id, row]) => {
@@ -106,7 +138,7 @@ export function renderStatusTable(register) {
       const gaps = (row.gaps ?? []).length;
       const first = (row.gaps ?? [])[0];
       const detail = first ? `${first.length > 96 ? `${first.slice(0, 96)}…` : first}` : '—';
-      return `| \`${id}\` | ${row.title} | **${row.state}** | ${present.length}/5 | ${gaps} | ${detail} |`;
+      return `| \`${id}\` | ${row.title} | **${row.state}** | ${present.length}/${kinds.length} | ${gaps} | ${detail} |`;
     });
   return [
     MARK_START,
@@ -189,7 +221,7 @@ export function audit(register, prdRows, matrixAnchors, roadmapText) {
       problems.push(`${id} carries a "clause" key — the requirement text lives in PRD.md, never copied here`);
     }
 
-    const lists = ['implementation', 'automated', 'acceptance', 'documentation', 'regressionGuard', 'packaging'];
+    const lists = EVIDENCE_KINDS;
     for (const kind of lists) {
       const entries = row[kind];
       if (kind === 'packaging' && entries === undefined) continue;
@@ -231,10 +263,14 @@ export function audit(register, prdRows, matrixAnchors, roadmapText) {
         problems.push(`${id}'s acceptanceWaiver is too short to be a reason: "${row.acceptanceWaiver}"`);
       }
       if (gaps && gaps.length) problems.push(`${id} is met but lists gaps: ${gaps.join('; ')}`);
-      // Per PRD §5.7 clause 6, requirements concerning exports, packaging, dependencies or types must carry packaging evidence
-      const PACKAGING_REQUIRED = new Set(['FR-21', 'FR-41', 'FR-50', 'FR-51']);
+      // §5.7 clause 6: a row about exports, dependencies, SSR, types, CSS or tree-shaking is not evidenced by
+      // the repository source alone. FR-52 is in the set and is `partial` today, so this is the clause that
+      // row has to satisfy before it may read `met` — the export contract is a property of the packed map.
       if (PACKAGING_REQUIRED.has(id) && !(row.packaging ?? []).length) {
-        problems.push(`${id} is met and concerns packaging/exports (PRD §5.7), but packaging evidence is empty`);
+        problems.push(
+          `${id} is met and concerns packaging (${PACKAGING_REQUIRED.get(id)}), so §5.7 clause 6 needs ` +
+            `evidence from the packed artifact, and its packaging list is empty`,
+        );
       }
       // A guard that does not say what it guards is deleted as dead code in the next tidy-up, which is how a
       // verified requirement silently becomes unverified. One of the cited files must name the id.
@@ -315,6 +351,13 @@ export function selfTest() {
     ...base,
     requirements: { 'FR-12': { ...sound, ...patch } },
   });
+  /*
+   * §5.7 clause 6 needs a row whose id is in PACKAGING_REQUIRED, and FR-12 is not one, so this case carries its
+   * own requirement row. The title is FR-52's real one, because the point of the case is the packaging refusal
+   * and not a title mismatch beside it.
+   */
+  const prdExport = new Map([['FR-52', { title: 'public api & export contract', clause: 'x' }]]);
+  const exportRow = { ...sound, title: 'Public API & Export Contract' };
   const cases = [
     ['a requirement with no row', base, anchors, 'has no row in the register'],
     ['a wrong title', withRow({ title: 'Page labels' }), anchors, 'is titled "Page labels"'],
@@ -332,14 +375,24 @@ export function selfTest() {
     ['a copied clause', withRow({ clause: 'restated text' }), anchors, 'carries a "clause" key'],
     ['an unknown state', withRow({ state: 'done' }), anchors, 'state "done"'],
     ['a malformed requirement key', { ...base, requirements: { 'FR-1': sound } }, anchors, 'is not a requirement id'],
-    ['a roadmap block that disagrees with the register', base, anchors, 'status block is stale', `${MARK_START}\n| \`FR-12\` | Jump-to-Page | **met** | 5/5 | 0 | — |\n${MARK_END}`],
-    ['the same disagreement, written with CRLF line endings', base, anchors, 'status block is stale', `${MARK_START}\r\n| \`FR-12\` | Jump-to-Page | **met** | 5/5 | 0 | — |\r\n${MARK_END}`],
+    [
+      'FR-52 met with no packed-artifact evidence',
+      { states: STATES, requirements: { 'FR-52': { ...exportRow, packaging: [] } } },
+      anchors,
+      '§5.7 clause 6 needs evidence from the packed artifact',
+      undefined,
+      prdExport,
+    ],
+    ['a roadmap block that disagrees with the register', base, anchors, 'status block is stale', `${MARK_START}\n| \`FR-12\` | Jump-to-Page | **met** | 6/6 | 0 | — |\n${MARK_END}`],
+    ['the same disagreement, written with CRLF line endings', base, anchors, 'status block is stale', `${MARK_START}\r\n| \`FR-12\` | Jump-to-Page | **met** | 6/6 | 0 | — |\r\n${MARK_END}`],
     ['a roadmap with no generated block', base, anchors, 'carries no FR-EVIDENCE status block', 'nothing here'],
   ];
 
   let failures = 0;
-  for (const [name, register, matrixAnchors, expected, roadmapText] of cases) {
-    const found = audit(register, prd, matrixAnchors, roadmapText).problems.some((p) => p.includes(expected));
+  for (const [name, register, matrixAnchors, expected, roadmapText, prdOverride] of cases) {
+    const found = audit(register, prdOverride ?? prd, matrixAnchors, roadmapText).problems.some((p) =>
+      p.includes(expected),
+    );
     console.log(`  ${found ? 'ok  ' : 'FAIL'} ${name}`);
     if (!found) failures += 1;
   }
@@ -353,6 +406,24 @@ export function selfTest() {
   console.log(
     `  ${soundProblems.length === 0 ? 'ok  ' : 'FAIL'} a sound row produces no problems${soundProblems.length ? ` — got: ${soundProblems.join(' | ')}` : ''}`,
   );
+  if (soundProblems.length) failures += 1;
+
+  /*
+   * The other direction, because a rule that refuses everything proves nothing (#306). FR-52 citing the packed
+   * artifact's own gate produces no packaging problem, and the published table then reads `6/6` rather than
+   * `5/6` — the display half of the same clause, which is what made the kind invisible before.
+   */
+  const exportEvidenced = { ...exportRow, packaging: ['scripts/check-packaging.mjs'] };
+  const evidenced = audit({ states: STATES, requirements: { 'FR-52': exportEvidenced } }, prdExport, anchors)
+    .problems.filter((p) => p.includes('packed artifact'));
+  const sixthVisible = renderStatusTable({ requirements: { 'FR-52': exportEvidenced } }).includes('| 6/6 |');
+  const evidencedOk = evidenced.length === 0 && sixthVisible;
+  console.log(
+    `  ${evidencedOk ? 'ok  ' : 'FAIL'} a packaging-required row citing the artifact passes, and the table shows the sixth kind${
+      evidenced.length ? ` — got: ${evidenced.join(' | ')}` : evidencedOk ? '' : ' — the table still hides it'
+    }`,
+  );
+  if (!evidencedOk) failures += 1;
 
   /*
    * The same truth in the endings a fresh Windows checkout produces. This is the case that used to fail: the

@@ -4950,10 +4950,13 @@ async function runCell(engineName, profileName, baseUrl) {
     viewport: profile.viewport,
     deviceScaleFactor: profile.deviceScaleFactor,
   };
-  // `isMobile` and `hasTouch` are Chromium/WebKit affordances; asking Firefox for them is a request it
-  // ignores, so the flag is only passed where it changes something, and the touch check reports what the
-  // engine's own `pointer: coarse` answer was either way.
-  if (profile.touch && engineName !== 'firefox') {
+  // `isMobile` is a Chromium/WebKit affordance, so it is only passed where it changes something. `hasTouch` is
+  // not one: measured 2026-11-12 with `.spike/touch-instrument-probe.mjs`, Firefox launched with
+  // `hasTouch: true` answers `typeof Touch === 'function'` and `new Touch({...})` / `new TouchEvent(...)` both
+  // succeed, and launched without it the pinch row skips for want of exactly those constructors — so the skip
+  // was an absence this harness created, not a capability Firefox lacks. The comment this replaces ("asking
+  // Firefox for them is a request it ignores") was the unmeasured half of #290, and it was wrong for `hasTouch`.
+  if (profile.touch) {
     options.hasTouch = true;
     if (engineName === 'chromium') options.isMobile = true;
   }
