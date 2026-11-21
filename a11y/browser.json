@@ -8,8 +8,8 @@
     "node": "v24.21.0",
     "axeCore": "4.13.0",
     "playwright": "1.63.0",
-    "ranAt": "2026-10-07T19:29:37.975Z",
-    "revision": "3e581ceaddcb53a6709ecd46611a22595bbfd8d0"
+    "ranAt": "2026-11-21T17:03:39.719Z",
+    "revision": "5eb5d8eefe9af56157c93fff566642ad45b0ff28"
   },
   "standard": {
     "source": "PRD.md §Access / FR-45",
@@ -99,6 +99,580 @@
       "geometryPassingNodes": {
         "color-contrast": 56,
         "target-size": 36
+      },
+      "textLayerPixels": {
+        "spansWithText": 13,
+        "sampled": 8,
+        "rows": [
+          {
+            "text": "AcroForm fixture",
+            "box": {
+              "x": 143,
+              "y": 38,
+              "w": 235,
+              "h": 32
+            },
+            "backingStoreScale": 1,
+            "pixels": 7520,
+            "colours": [
+              {
+                "rgb": [
+                  255,
+                  255,
+                  255
+                ],
+                "count": 5251
+              },
+              {
+                "rgb": [
+                  0,
+                  0,
+                  0
+                ],
+                "count": 813
+              },
+              {
+                "rgb": [
+                  255,
+                  255,
+                  183
+                ],
+                "count": 60
+              },
+              {
+                "rgb": [
+                  87,
+                  0,
+                  0
+                ],
+                "count": 58
+              },
+              {
+                "rgb": [
+                  39,
+                  0,
+                  0
+                ],
+                "count": 48
+              },
+              {
+                "rgb": [
+                  255,
+                  223,
+                  143
+                ],
+                "count": 47
+              }
+            ],
+            "darkestByChannelSum": [
+              0,
+              0,
+              0
+            ],
+            "lightestByChannelSum": [
+              255,
+              255,
+              255
+            ]
+          },
+          {
+            "text": "Full name:",
+            "box": {
+              "x": 143,
+              "y": 127,
+              "w": 93,
+              "h": 20
+            },
+            "backingStoreScale": 1,
+            "pixels": 1860,
+            "colours": [
+              {
+                "rgb": [
+                  255,
+                  255,
+                  255
+                ],
+                "count": 1243
+              },
+              {
+                "rgb": [
+                  0,
+                  0,
+                  0
+                ],
+                "count": 78
+              },
+              {
+                "rgb": [
+                  39,
+                  0,
+                  0
+                ],
+                "count": 32
+              },
+              {
+                "rgb": [
+                  183,
+                  87,
+                  0
+                ],
+                "count": 31
+              },
+              {
+                "rgb": [
+                  0,
+                  0,
+                  87
+                ],
+                "count": 29
+              },
+              {
+                "rgb": [
+                  183,
+                  255,
+                  255
+                ],
+                "count": 29
+              }
+            ],
+            "darkestByChannelSum": [
+              0,
+              0,
+              0
+            ],
+            "lightestByChannelSum": [
+              255,
+              255,
+              255
+            ]
+          },
+          {
+            "text": "Notes:",
+            "box": {
+              "x": 143,
+              "y": 178,
+              "w": 57,
+              "h": 20
+            },
+            "backingStoreScale": 1,
+            "pixels": 1140,
+            "colours": [
+              {
+                "rgb": [
+                  255,
+                  255,
+                  255
+                ],
+                "count": 702
+              },
+              {
+                "rgb": [
+                  0,
+                  0,
+                  0
+                ],
+                "count": 57
+              },
+              {
+                "rgb": [
+                  0,
+                  87,
+                  183
+                ],
+                "count": 33
+              },
+              {
+                "rgb": [
+                  39,
+                  0,
+                  0
+                ],
+                "count": 19
+              },
+              {
+                "rgb": [
+                  183,
+                  87,
+                  0
+                ],
+                "count": 15
+              },
+              {
+                "rgb": [
+                  0,
+                  0,
+                  39
+                ],
+                "count": 15
+              }
+            ],
+            "darkestByChannelSum": [
+              0,
+              0,
+              0
+            ],
+            "lightestByChannelSum": [
+              255,
+              255,
+              255
+            ]
+          },
+          {
+            "text": "Subscribe:",
+            "box": {
+              "x": 190,
+              "y": 337,
+              "w": 94,
+              "h": 20
+            },
+            "backingStoreScale": 1,
+            "pixels": 1880,
+            "colours": [
+              {
+                "rgb": [
+                  255,
+                  255,
+                  255
+                ],
+                "count": 1157
+              },
+              {
+                "rgb": [
+                  0,
+                  0,
+                  0
+                ],
+                "count": 91
+              },
+              {
+                "rgb": [
+                  39,
+                  143,
+                  223
+                ],
+                "count": 41
+              },
+              {
+                "rgb": [
+                  39,
+                  0,
+                  0
+                ],
+                "count": 39
+              },
+              {
+                "rgb": [
+                  255,
+                  223,
+                  143
+                ],
+                "count": 35
+              },
+              {
+                "rgb": [
+                  255,
+                  255,
+                  223
+                ],
+                "count": 27
+              }
+            ],
+            "darkestByChannelSum": [
+              0,
+              0,
+              0
+            ],
+            "lightestByChannelSum": [
+              255,
+              255,
+              255
+            ]
+          },
+          {
+            "text": "Low",
+            "box": {
+              "x": 179,
+              "y": 418,
+              "w": 36,
+              "h": 20
+            },
+            "backingStoreScale": 1,
+            "pixels": 720,
+            "colours": [
+              {
+                "rgb": [
+                  255,
+                  255,
+                  255
+                ],
+                "count": 447
+              },
+              {
+                "rgb": [
+                  0,
+                  0,
+                  0
+                ],
+                "count": 24
+              },
+              {
+                "rgb": [
+                  255,
+                  255,
+                  183
+                ],
+                "count": 19
+              },
+              {
+                "rgb": [
+                  87,
+                  0,
+                  0
+                ],
+                "count": 19
+              },
+              {
+                "rgb": [
+                  0,
+                  39,
+                  143
+                ],
+                "count": 18
+              },
+              {
+                "rgb": [
+                  223,
+                  255,
+                  255
+                ],
+                "count": 18
+              }
+            ],
+            "darkestByChannelSum": [
+              0,
+              0,
+              0
+            ],
+            "lightestByChannelSum": [
+              255,
+              255,
+              255
+            ]
+          },
+          {
+            "text": "Medium",
+            "box": {
+              "x": 179,
+              "y": 454,
+              "w": 71,
+              "h": 20
+            },
+            "backingStoreScale": 1,
+            "pixels": 1420,
+            "colours": [
+              {
+                "rgb": [
+                  255,
+                  255,
+                  255
+                ],
+                "count": 824
+              },
+              {
+                "rgb": [
+                  0,
+                  87,
+                  183
+                ],
+                "count": 37
+              },
+              {
+                "rgb": [
+                  39,
+                  0,
+                  0
+                ],
+                "count": 37
+              },
+              {
+                "rgb": [
+                  87,
+                  0,
+                  0
+                ],
+                "count": 34
+              },
+              {
+                "rgb": [
+                  255,
+                  255,
+                  183
+                ],
+                "count": 32
+              },
+              {
+                "rgb": [
+                  0,
+                  0,
+                  0
+                ],
+                "count": 32
+              }
+            ],
+            "darkestByChannelSum": [
+              0,
+              0,
+              0
+            ],
+            "lightestByChannelSum": [
+              255,
+              255,
+              255
+            ]
+          },
+          {
+            "text": "High",
+            "box": {
+              "x": 179,
+              "y": 490,
+              "w": 41,
+              "h": 20
+            },
+            "backingStoreScale": 1,
+            "pixels": 820,
+            "colours": [
+              {
+                "rgb": [
+                  255,
+                  255,
+                  255
+                ],
+                "count": 449
+              },
+              {
+                "rgb": [
+                  0,
+                  0,
+                  0
+                ],
+                "count": 49
+              },
+              {
+                "rgb": [
+                  255,
+                  255,
+                  223
+                ],
+                "count": 30
+              },
+              {
+                "rgb": [
+                  143,
+                  39,
+                  0
+                ],
+                "count": 28
+              },
+              {
+                "rgb": [
+                  183,
+                  255,
+                  255
+                ],
+                "count": 27
+              },
+              {
+                "rgb": [
+                  0,
+                  0,
+                  87
+                ],
+                "count": 26
+              }
+            ],
+            "darkestByChannelSum": [
+              0,
+              0,
+              0
+            ],
+            "lightestByChannelSum": [
+              255,
+              255,
+              255
+            ]
+          },
+          {
+            "text": "Country:",
+            "box": {
+              "x": 143,
+              "y": 523,
+              "w": 75,
+              "h": 20
+            },
+            "backingStoreScale": 1,
+            "pixels": 1500,
+            "colours": [
+              {
+                "rgb": [
+                  255,
+                  255,
+                  255
+                ],
+                "count": 965
+              },
+              {
+                "rgb": [
+                  0,
+                  0,
+                  0
+                ],
+                "count": 49
+              },
+              {
+                "rgb": [
+                  255,
+                  183,
+                  87
+                ],
+                "count": 20
+              },
+              {
+                "rgb": [
+                  143,
+                  39,
+                  0
+                ],
+                "count": 17
+              },
+              {
+                "rgb": [
+                  255,
+                  255,
+                  223
+                ],
+                "count": 16
+              },
+              {
+                "rgb": [
+                  255,
+                  255,
+                  183
+                ],
+                "count": 14
+              }
+            ],
+            "darkestByChannelSum": [
+              0,
+              0,
+              0
+            ],
+            "lightestByChannelSum": [
+              255,
+              255,
+              255
+            ]
+          }
+        ]
       }
     },
     {
@@ -223,6 +797,580 @@
       "geometryPassingNodes": {
         "color-contrast": 56,
         "target-size": 36
+      },
+      "textLayerPixels": {
+        "spansWithText": 13,
+        "sampled": 8,
+        "rows": [
+          {
+            "text": "AcroForm fixture",
+            "box": {
+              "x": 143,
+              "y": 39,
+              "w": 235,
+              "h": 32
+            },
+            "backingStoreScale": 1,
+            "pixels": 7520,
+            "colours": [
+              {
+                "rgb": [
+                  255,
+                  255,
+                  255
+                ],
+                "count": 5251
+              },
+              {
+                "rgb": [
+                  0,
+                  0,
+                  0
+                ],
+                "count": 813
+              },
+              {
+                "rgb": [
+                  71,
+                  0,
+                  0
+                ],
+                "count": 58
+              },
+              {
+                "rgb": [
+                  255,
+                  255,
+                  167
+                ],
+                "count": 56
+              },
+              {
+                "rgb": [
+                  31,
+                  0,
+                  0
+                ],
+                "count": 52
+              },
+              {
+                "rgb": [
+                  0,
+                  31,
+                  111
+                ],
+                "count": 47
+              }
+            ],
+            "darkestByChannelSum": [
+              0,
+              0,
+              0
+            ],
+            "lightestByChannelSum": [
+              255,
+              255,
+              255
+            ]
+          },
+          {
+            "text": "Full name:",
+            "box": {
+              "x": 143,
+              "y": 127,
+              "w": 93,
+              "h": 20
+            },
+            "backingStoreScale": 1,
+            "pixels": 1860,
+            "colours": [
+              {
+                "rgb": [
+                  255,
+                  255,
+                  255
+                ],
+                "count": 1243
+              },
+              {
+                "rgb": [
+                  0,
+                  0,
+                  0
+                ],
+                "count": 78
+              },
+              {
+                "rgb": [
+                  167,
+                  71,
+                  0
+                ],
+                "count": 31
+              },
+              {
+                "rgb": [
+                  31,
+                  0,
+                  0
+                ],
+                "count": 31
+              },
+              {
+                "rgb": [
+                  255,
+                  215,
+                  111
+                ],
+                "count": 29
+              },
+              {
+                "rgb": [
+                  0,
+                  0,
+                  71
+                ],
+                "count": 28
+              }
+            ],
+            "darkestByChannelSum": [
+              0,
+              0,
+              0
+            ],
+            "lightestByChannelSum": [
+              255,
+              255,
+              255
+            ]
+          },
+          {
+            "text": "Notes:",
+            "box": {
+              "x": 143,
+              "y": 179,
+              "w": 58,
+              "h": 20
+            },
+            "backingStoreScale": 1,
+            "pixels": 1160,
+            "colours": [
+              {
+                "rgb": [
+                  255,
+                  255,
+                  255
+                ],
+                "count": 722
+              },
+              {
+                "rgb": [
+                  0,
+                  0,
+                  0
+                ],
+                "count": 57
+              },
+              {
+                "rgb": [
+                  0,
+                  71,
+                  167
+                ],
+                "count": 33
+              },
+              {
+                "rgb": [
+                  31,
+                  0,
+                  0
+                ],
+                "count": 18
+              },
+              {
+                "rgb": [
+                  0,
+                  0,
+                  31
+                ],
+                "count": 16
+              },
+              {
+                "rgb": [
+                  167,
+                  71,
+                  0
+                ],
+                "count": 15
+              }
+            ],
+            "darkestByChannelSum": [
+              0,
+              0,
+              0
+            ],
+            "lightestByChannelSum": [
+              255,
+              255,
+              255
+            ]
+          },
+          {
+            "text": "Subscribe:",
+            "box": {
+              "x": 190,
+              "y": 338,
+              "w": 94,
+              "h": 20
+            },
+            "backingStoreScale": 1,
+            "pixels": 1880,
+            "colours": [
+              {
+                "rgb": [
+                  255,
+                  255,
+                  255
+                ],
+                "count": 1157
+              },
+              {
+                "rgb": [
+                  0,
+                  0,
+                  0
+                ],
+                "count": 91
+              },
+              {
+                "rgb": [
+                  31,
+                  111,
+                  215
+                ],
+                "count": 41
+              },
+              {
+                "rgb": [
+                  31,
+                  0,
+                  0
+                ],
+                "count": 40
+              },
+              {
+                "rgb": [
+                  255,
+                  215,
+                  111
+                ],
+                "count": 34
+              },
+              {
+                "rgb": [
+                  255,
+                  255,
+                  215
+                ],
+                "count": 27
+              }
+            ],
+            "darkestByChannelSum": [
+              0,
+              0,
+              0
+            ],
+            "lightestByChannelSum": [
+              255,
+              255,
+              255
+            ]
+          },
+          {
+            "text": "Low",
+            "box": {
+              "x": 179,
+              "y": 419,
+              "w": 37,
+              "h": 20
+            },
+            "backingStoreScale": 1,
+            "pixels": 740,
+            "colours": [
+              {
+                "rgb": [
+                  255,
+                  255,
+                  255
+                ],
+                "count": 466
+              },
+              {
+                "rgb": [
+                  0,
+                  0,
+                  0
+                ],
+                "count": 24
+              },
+              {
+                "rgb": [
+                  0,
+                  31,
+                  111
+                ],
+                "count": 20
+              },
+              {
+                "rgb": [
+                  255,
+                  255,
+                  167
+                ],
+                "count": 19
+              },
+              {
+                "rgb": [
+                  71,
+                  0,
+                  0
+                ],
+                "count": 19
+              },
+              {
+                "rgb": [
+                  215,
+                  255,
+                  255
+                ],
+                "count": 18
+              }
+            ],
+            "darkestByChannelSum": [
+              0,
+              0,
+              0
+            ],
+            "lightestByChannelSum": [
+              255,
+              255,
+              255
+            ]
+          },
+          {
+            "text": "Medium",
+            "box": {
+              "x": 179,
+              "y": 454,
+              "w": 71,
+              "h": 20
+            },
+            "backingStoreScale": 1,
+            "pixels": 1420,
+            "colours": [
+              {
+                "rgb": [
+                  255,
+                  255,
+                  255
+                ],
+                "count": 824
+              },
+              {
+                "rgb": [
+                  31,
+                  0,
+                  0
+                ],
+                "count": 38
+              },
+              {
+                "rgb": [
+                  0,
+                  71,
+                  167
+                ],
+                "count": 37
+              },
+              {
+                "rgb": [
+                  71,
+                  0,
+                  0
+                ],
+                "count": 34
+              },
+              {
+                "rgb": [
+                  255,
+                  255,
+                  167
+                ],
+                "count": 32
+              },
+              {
+                "rgb": [
+                  0,
+                  0,
+                  0
+                ],
+                "count": 32
+              }
+            ],
+            "darkestByChannelSum": [
+              0,
+              0,
+              0
+            ],
+            "lightestByChannelSum": [
+              255,
+              255,
+              255
+            ]
+          },
+          {
+            "text": "High",
+            "box": {
+              "x": 179,
+              "y": 490,
+              "w": 41,
+              "h": 20
+            },
+            "backingStoreScale": 1,
+            "pixels": 820,
+            "colours": [
+              {
+                "rgb": [
+                  255,
+                  255,
+                  255
+                ],
+                "count": 449
+              },
+              {
+                "rgb": [
+                  0,
+                  0,
+                  0
+                ],
+                "count": 49
+              },
+              {
+                "rgb": [
+                  255,
+                  255,
+                  215
+                ],
+                "count": 30
+              },
+              {
+                "rgb": [
+                  111,
+                  31,
+                  0
+                ],
+                "count": 28
+              },
+              {
+                "rgb": [
+                  0,
+                  0,
+                  71
+                ],
+                "count": 26
+              },
+              {
+                "rgb": [
+                  167,
+                  255,
+                  255
+                ],
+                "count": 26
+              }
+            ],
+            "darkestByChannelSum": [
+              0,
+              0,
+              0
+            ],
+            "lightestByChannelSum": [
+              255,
+              255,
+              255
+            ]
+          },
+          {
+            "text": "Country:",
+            "box": {
+              "x": 143,
+              "y": 524,
+              "w": 75,
+              "h": 20
+            },
+            "backingStoreScale": 1,
+            "pixels": 1500,
+            "colours": [
+              {
+                "rgb": [
+                  255,
+                  255,
+                  255
+                ],
+                "count": 961
+              },
+              {
+                "rgb": [
+                  0,
+                  0,
+                  0
+                ],
+                "count": 50
+              },
+              {
+                "rgb": [
+                  255,
+                  167,
+                  71
+                ],
+                "count": 20
+              },
+              {
+                "rgb": [
+                  111,
+                  31,
+                  0
+                ],
+                "count": 18
+              },
+              {
+                "rgb": [
+                  255,
+                  255,
+                  215
+                ],
+                "count": 16
+              },
+              {
+                "rgb": [
+                  71,
+                  167,
+                  255
+                ],
+                "count": 14
+              }
+            ],
+            "darkestByChannelSum": [
+              0,
+              0,
+              0
+            ],
+            "lightestByChannelSum": [
+              255,
+              255,
+              255
+            ]
+          }
+        ]
       }
     },
     {
@@ -347,6 +1495,580 @@
       "geometryPassingNodes": {
         "color-contrast": 56,
         "target-size": 36
+      },
+      "textLayerPixels": {
+        "spansWithText": 13,
+        "sampled": 8,
+        "rows": [
+          {
+            "text": "AcroForm fixture",
+            "box": {
+              "x": 143,
+              "y": 38,
+              "w": 235,
+              "h": 32
+            },
+            "backingStoreScale": 1,
+            "pixels": 7520,
+            "colours": [
+              {
+                "rgb": [
+                  255,
+                  255,
+                  255
+                ],
+                "count": 5476
+              },
+              {
+                "rgb": [
+                  0,
+                  0,
+                  0
+                ],
+                "count": 1062
+              },
+              {
+                "rgb": [
+                  191,
+                  191,
+                  191
+                ],
+                "count": 201
+              },
+              {
+                "rgb": [
+                  64,
+                  64,
+                  64
+                ],
+                "count": 184
+              },
+              {
+                "rgb": [
+                  127,
+                  127,
+                  127
+                ],
+                "count": 124
+              },
+              {
+                "rgb": [
+                  16,
+                  16,
+                  16
+                ],
+                "count": 68
+              }
+            ],
+            "darkestByChannelSum": [
+              0,
+              0,
+              0
+            ],
+            "lightestByChannelSum": [
+              255,
+              255,
+              255
+            ]
+          },
+          {
+            "text": "Full name:",
+            "box": {
+              "x": 143,
+              "y": 127,
+              "w": 93,
+              "h": 20
+            },
+            "backingStoreScale": 1,
+            "pixels": 1860,
+            "colours": [
+              {
+                "rgb": [
+                  255,
+                  255,
+                  255
+                ],
+                "count": 1315
+              },
+              {
+                "rgb": [
+                  0,
+                  0,
+                  0
+                ],
+                "count": 192
+              },
+              {
+                "rgb": [
+                  127,
+                  127,
+                  127
+                ],
+                "count": 81
+              },
+              {
+                "rgb": [
+                  64,
+                  64,
+                  64
+                ],
+                "count": 74
+              },
+              {
+                "rgb": [
+                  191,
+                  191,
+                  191
+                ],
+                "count": 71
+              },
+              {
+                "rgb": [
+                  32,
+                  32,
+                  32
+                ],
+                "count": 22
+              }
+            ],
+            "darkestByChannelSum": [
+              0,
+              0,
+              0
+            ],
+            "lightestByChannelSum": [
+              255,
+              255,
+              255
+            ]
+          },
+          {
+            "text": "Notes:",
+            "box": {
+              "x": 143,
+              "y": 178,
+              "w": 57,
+              "h": 20
+            },
+            "backingStoreScale": 1,
+            "pixels": 1140,
+            "colours": [
+              {
+                "rgb": [
+                  255,
+                  255,
+                  255
+                ],
+                "count": 759
+              },
+              {
+                "rgb": [
+                  0,
+                  0,
+                  0
+                ],
+                "count": 123
+              },
+              {
+                "rgb": [
+                  127,
+                  127,
+                  127
+                ],
+                "count": 58
+              },
+              {
+                "rgb": [
+                  64,
+                  64,
+                  64
+                ],
+                "count": 37
+              },
+              {
+                "rgb": [
+                  191,
+                  191,
+                  191
+                ],
+                "count": 27
+              },
+              {
+                "rgb": [
+                  16,
+                  16,
+                  16
+                ],
+                "count": 27
+              }
+            ],
+            "darkestByChannelSum": [
+              0,
+              0,
+              0
+            ],
+            "lightestByChannelSum": [
+              255,
+              255,
+              255
+            ]
+          },
+          {
+            "text": "Subscribe:",
+            "box": {
+              "x": 190,
+              "y": 337,
+              "w": 94,
+              "h": 20
+            },
+            "backingStoreScale": 1,
+            "pixels": 1880,
+            "colours": [
+              {
+                "rgb": [
+                  255,
+                  255,
+                  255
+                ],
+                "count": 1251
+              },
+              {
+                "rgb": [
+                  0,
+                  0,
+                  0
+                ],
+                "count": 198
+              },
+              {
+                "rgb": [
+                  191,
+                  191,
+                  191
+                ],
+                "count": 73
+              },
+              {
+                "rgb": [
+                  127,
+                  127,
+                  127
+                ],
+                "count": 72
+              },
+              {
+                "rgb": [
+                  64,
+                  64,
+                  64
+                ],
+                "count": 49
+              },
+              {
+                "rgb": [
+                  16,
+                  16,
+                  16
+                ],
+                "count": 37
+              }
+            ],
+            "darkestByChannelSum": [
+              0,
+              0,
+              0
+            ],
+            "lightestByChannelSum": [
+              255,
+              255,
+              255
+            ]
+          },
+          {
+            "text": "Low",
+            "box": {
+              "x": 179,
+              "y": 418,
+              "w": 36,
+              "h": 20
+            },
+            "backingStoreScale": 1,
+            "pixels": 720,
+            "colours": [
+              {
+                "rgb": [
+                  255,
+                  255,
+                  255
+                ],
+                "count": 512
+              },
+              {
+                "rgb": [
+                  0,
+                  0,
+                  0
+                ],
+                "count": 75
+              },
+              {
+                "rgb": [
+                  64,
+                  64,
+                  64
+                ],
+                "count": 31
+              },
+              {
+                "rgb": [
+                  48,
+                  48,
+                  48
+                ],
+                "count": 12
+              },
+              {
+                "rgb": [
+                  96,
+                  96,
+                  96
+                ],
+                "count": 9
+              },
+              {
+                "rgb": [
+                  191,
+                  191,
+                  191
+                ],
+                "count": 9
+              }
+            ],
+            "darkestByChannelSum": [
+              0,
+              0,
+              0
+            ],
+            "lightestByChannelSum": [
+              255,
+              255,
+              255
+            ]
+          },
+          {
+            "text": "Medium",
+            "box": {
+              "x": 179,
+              "y": 454,
+              "w": 71,
+              "h": 20
+            },
+            "backingStoreScale": 1,
+            "pixels": 1420,
+            "colours": [
+              {
+                "rgb": [
+                  255,
+                  255,
+                  255
+                ],
+                "count": 926
+              },
+              {
+                "rgb": [
+                  0,
+                  0,
+                  0
+                ],
+                "count": 187
+              },
+              {
+                "rgb": [
+                  64,
+                  64,
+                  64
+                ],
+                "count": 75
+              },
+              {
+                "rgb": [
+                  191,
+                  191,
+                  191
+                ],
+                "count": 53
+              },
+              {
+                "rgb": [
+                  127,
+                  127,
+                  127
+                ],
+                "count": 39
+              },
+              {
+                "rgb": [
+                  32,
+                  32,
+                  32
+                ],
+                "count": 18
+              }
+            ],
+            "darkestByChannelSum": [
+              0,
+              0,
+              0
+            ],
+            "lightestByChannelSum": [
+              255,
+              255,
+              255
+            ]
+          },
+          {
+            "text": "High",
+            "box": {
+              "x": 179,
+              "y": 490,
+              "w": 41,
+              "h": 20
+            },
+            "backingStoreScale": 1,
+            "pixels": 820,
+            "colours": [
+              {
+                "rgb": [
+                  255,
+                  255,
+                  255
+                ],
+                "count": 538
+              },
+              {
+                "rgb": [
+                  0,
+                  0,
+                  0
+                ],
+                "count": 121
+              },
+              {
+                "rgb": [
+                  127,
+                  127,
+                  127
+                ],
+                "count": 41
+              },
+              {
+                "rgb": [
+                  64,
+                  64,
+                  64
+                ],
+                "count": 39
+              },
+              {
+                "rgb": [
+                  191,
+                  191,
+                  191
+                ],
+                "count": 27
+              },
+              {
+                "rgb": [
+                  32,
+                  32,
+                  32
+                ],
+                "count": 12
+              }
+            ],
+            "darkestByChannelSum": [
+              0,
+              0,
+              0
+            ],
+            "lightestByChannelSum": [
+              255,
+              255,
+              255
+            ]
+          },
+          {
+            "text": "Country:",
+            "box": {
+              "x": 143,
+              "y": 523,
+              "w": 75,
+              "h": 20
+            },
+            "backingStoreScale": 1,
+            "pixels": 1500,
+            "colours": [
+              {
+                "rgb": [
+                  255,
+                  255,
+                  255
+                ],
+                "count": 1073
+              },
+              {
+                "rgb": [
+                  0,
+                  0,
+                  0
+                ],
+                "count": 145
+              },
+              {
+                "rgb": [
+                  64,
+                  64,
+                  64
+                ],
+                "count": 48
+              },
+              {
+                "rgb": [
+                  127,
+                  127,
+                  127
+                ],
+                "count": 47
+              },
+              {
+                "rgb": [
+                  191,
+                  191,
+                  191
+                ],
+                "count": 31
+              },
+              {
+                "rgb": [
+                  16,
+                  16,
+                  16
+                ],
+                "count": 25
+              }
+            ],
+            "darkestByChannelSum": [
+              0,
+              0,
+              0
+            ],
+            "lightestByChannelSum": [
+              255,
+              255,
+              255
+            ]
+          }
+        ]
       }
     },
     {

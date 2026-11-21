@@ -129,6 +129,92 @@ function axeInPage({ values, geometry }) {
   });
 }
 
+/*
+ * #299: the page's own words, read off the pixels that are actually painted.
+ *
+ * The text layer draws transparent glyphs over the canvas that rasterises them, which is why axe reports those
+ * spans as `color-contrast: incomplete` in every engine — "Element's background color could not be determined
+ * because it is overlapped by another element" — and why no DOM audit can decide the ratio. This reads the
+ * canvas backing store under each span instead.
+ *
+ * It deliberately does **no** WCAG arithmetic. What it reports is what the engine painted: the distinct colours
+ * under the glyph box with their counts, and the two extremes ordered by raw channel sum. Ordering by channel
+ * sum is a crude way to nominate an ink candidate and a paper candidate, and it is labelled as crude here so
+ * nobody mistakes it for the standard — `src/lib/canvas-text-contrast.test.ts` pins WCAG 2.2 SC 1.4.3 and
+ * applies that formula to these triples, so the arithmetic lives in one falsifiable place and a change to the
+ * formula reddens a test rather than silently moving a record.
+ *
+ * Canvas pixels are not CSS pixels: the backing store is sized by the render scale, so the box is mapped
+ * through `canvas.width / rect.width` rather than used directly.
+ */
+function sampleTextLayerInPage(limit) {
+  const spans = [...document.querySelectorAll('.pjsr-text-layer span')].filter(
+    (span) => (span.textContent ?? '').trim().length > 0,
+  );
+  const rows = [];
+  for (const span of spans.slice(0, limit)) {
+    const box = span.getBoundingClientRect();
+    if (box.width < 1 || box.height < 1) continue;
+    // The canvas that paints these glyphs is the one in the same page container as the span.
+    let node = span.parentElement;
+    let canvas = null;
+    while (node && !canvas) {
+      canvas = node.querySelector('canvas.pjsr-page-canvas, canvas');
+      node = node.parentElement;
+    }
+    if (!canvas) continue;
+    const canvasBox = canvas.getBoundingClientRect();
+    if (canvasBox.width < 1) continue;
+    const scale = canvas.width / canvasBox.width;
+    const x = Math.max(0, Math.round((box.left - canvasBox.left) * scale));
+    const y = Math.max(0, Math.round((box.top - canvasBox.top) * scale));
+    const w = Math.max(1, Math.min(canvas.width - x, Math.round(box.width * scale)));
+    const h = Math.max(1, Math.min(canvas.height - y, Math.round(box.height * scale)));
+    let data;
+    try {
+      data = canvas.getContext('2d', { willReadFrequently: true }).getImageData(x, y, w, h).data;
+    } catch (error) {
+      rows.push({ text: (span.textContent ?? '').trim().slice(0, 32), unreadable: String(error.message).slice(0, 120) });
+      continue;
+    }
+    const counts = new Map();
+    let darkest = null;
+    let lightest = null;
+    let darkestSum = Infinity;
+    let lightestSum = -Infinity;
+    for (let i = 0; i < data.length; i += 4) {
+      const r = data[i];
+      const g = data[i + 1];
+      const b = data[i + 2];
+      const key = `${r},${g},${b}`;
+      counts.set(key, (counts.get(key) ?? 0) + 1);
+      const sum = r + g + b;
+      if (sum < darkestSum) {
+        darkestSum = sum;
+        darkest = [r, g, b];
+      }
+      if (sum > lightestSum) {
+        lightestSum = sum;
+        lightest = [r, g, b];
+      }
+    }
+    rows.push({
+      text: (span.textContent ?? '').trim().slice(0, 32),
+      box: { x, y, w, h },
+      backingStoreScale: Number(scale.toFixed(4)),
+      pixels: data.length / 4,
+      // The six most frequent colours, so the paper is a mode rather than one lucky pixel.
+      colours: [...counts.entries()]
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 6)
+        .map(([rgb, count]) => ({ rgb: rgb.split(',').map(Number), count })),
+      darkestByChannelSum: darkest,
+      lightestByChannelSum: lightest,
+    });
+  }
+  return { spansWithText: spans.length, sampled: rows.length, rows };
+}
+
 function installedVersion(name) {
   try {
     return JSON.parse(readFileSync(join(root, 'node_modules', name, 'package.json'), 'utf8')).version;
@@ -203,7 +289,10 @@ for (const [name, browser] of ENGINES) {
     await page.addScriptTag({ content: axeSource });
 
     const shell = await page.evaluate(axeInPage, { values: tags, geometry: GEOMETRY_RULES });
-    entries.push(entry(name, engineVersion, shell, 'document loaded, sidebar closed', pageCount));
+    // #299, sampled with the sidebar closed on the page the audit just read, so the pixels and axe's
+    // `color-contrast: incomplete` describe the same painted state rather than two different moments.
+    const pixels = await page.evaluate(sampleTextLayerInPage, 8);
+    entries.push(entry(name, engineVersion, shell, 'document loaded, sidebar closed', pageCount, pixels));
 
     await page.click('.pjsr-toolbar [aria-label="Toggle sidebar"]');
     await page.waitForSelector('.pjsr-sidebar-tabs [role="tab"]');
@@ -229,7 +318,7 @@ for (const [name, browser] of ENGINES) {
 }
 await server.close();
 
-function entry(engine, engineVersion, result, state, pageCount) {
+function entry(engine, engineVersion, result, state, pageCount, textLayerPixels) {
   return {
     engine,
     engineVersion,
@@ -249,6 +338,7 @@ function entry(engine, engineVersion, result, state, pageCount) {
     violations: result.violations,
     incomplete: result.incomplete,
     geometryPassingNodes: result.geometry,
+    textLayerPixels,
   };
 }
 
@@ -257,6 +347,11 @@ const failed = entries.filter((e) => e.auditFailed);
 const neverStarted = entries.filter((e) => !e.started);
 const withViolations = started.filter((e) => e.violations.length > 0);
 const noContrast = started.filter((e) => (e.geometryPassingNodes['color-contrast'] ?? 0) === 0);
+// #299: an entry that sampled no glyph box measured nothing about the page's own words, which is the same
+// blindness as axe passing zero contrast nodes — the record would still look complete without it.
+const noPixels = started.filter(
+  (e) => e.state.startsWith('document loaded') && !((e.textLayerPixels?.sampled ?? 0) > 0),
+);
 
 console.log(
   `\naxe in a real browser: ${started.length} audits over ${new Set(started.map((e) => e.engine)).size} engine(s); ` +
@@ -291,6 +386,13 @@ if (withViolations.length) {
         )
         .join('\n') +
       '\n      Fix the viewer, or say why the finding is not the shell’s, in fr-evidence.json’s FR-45 gaps.',
+  );
+}
+if (noPixels.length) {
+  refused = 1;
+  console.error(
+    `\nFAIL  ${noPixels.length} audit(s) read no painted glyph box under the text layer, so the contrast of the ` +
+      "page's own words was not measured in that engine — only the shell's chrome was (#299).",
   );
 }
 if (noContrast.length) {

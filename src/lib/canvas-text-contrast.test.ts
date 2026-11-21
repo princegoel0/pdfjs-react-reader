@@ -10,11 +10,14 @@
  * What this file does:
  *  1. Holds the browser record to its own reading — the incomplete set must stay exactly the text-layer spans,
  *     and a real `color-contrast` violation in any engine reddens it.
- *  2. Pins the WCAG 2.2 SC 1.4.3 luminance and ratio formula that the eventual measurement will use.
+ *  2. Pins the WCAG 2.2 SC 1.4.3 luminance and ratio formula.
+ *  3. Applies that formula to the pixels the engines actually painted (#299). `scripts/a11y-browser-record.mjs`
+ *     samples the canvas backing store under each `.pjsr-text-layer` span and reports what it saw; the
+ *     arithmetic stays here, so a change to the standard reddens a test rather than silently moving a record,
+ *     and the browser never has to know what 4.5:1 means.
  *
- * What it does not do: read a pixel. `getImageData`, `getContext` and a browser appear nowhere here, so
- * nothing in this file can notice the rendered page getting harder to read. The measurement belongs in
- * `scripts/a11y-browser-record.mjs`, sampling the painted backing store under each text-layer box per engine.
+ * The split is the point: the instrument states what it saw, the guard decides whether that passes. A ratio
+ * computed from colours a test declares is arithmetic; a ratio computed from the painted page is evidence.
  */
 import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
@@ -74,6 +77,66 @@ describe('FR-45: Canvas text layer contrast verification', () => {
           expect(example.target).toContain('.pjsr-text-layer');
           expect(example.why).toContain('Element\'s background color could not be determined because it is overlapped');
         }
+      }
+    }
+  });
+
+  /*
+   * #299: the page's own words, measured off the pixels each engine painted rather than off colours this file
+   * declares. `scripts/a11y-browser-record.mjs` samples the canvas backing store under each `.pjsr-text-layer`
+   * span and reports what it saw — the distinct colours with their counts, and the two extremes ordered by raw
+   * channel sum, which is a crude way to nominate an ink and a paper candidate and is labelled crude there.
+   * The WCAG arithmetic is the pinned formula above and lives only here.
+   */
+  it("reads the contrast of the page's own words off the painted canvas, in every engine that started", () => {
+    type PixelRow = {
+      text: string;
+      pixels: number;
+      colours: { rgb: number[]; count: number }[];
+      darkestByChannelSum: number[];
+      lightestByChannelSum: number[];
+      unreadable?: string;
+    };
+    type Audit = {
+      engine: string;
+      state: string;
+      started: boolean;
+      auditFailed?: boolean;
+      textLayerPixels?: { spansWithText: number; sampled: number; rows: PixelRow[] };
+    };
+    const data = JSON.parse(readFileSync(BROWSER_RECORD, 'utf8')) as { audits: Audit[] };
+    const sampled = data.audits.filter(
+      (audit) => audit.started && !audit.auditFailed && audit.state.startsWith('document loaded'),
+    );
+    // One sample per engine that started. Three, because §8 names three engines and a record covering two
+    // would let the third's rendering change unnoticed — the exact blindness item 3 in the header exists for.
+    expect(sampled.length, 'one painted-pixel sample per engine that started').toBeGreaterThanOrEqual(3);
+
+    for (const audit of sampled) {
+      const pixels = audit.textLayerPixels;
+      expect(pixels, `${audit.engine}: the record carries no pixel sample, so the page's words went unmeasured`).toBeDefined();
+      if (!pixels) continue;
+      expect(pixels.spansWithText, `${audit.engine}: the text layer had no span with text to sample`).toBeGreaterThan(0);
+      expect(pixels.sampled, `${audit.engine}: no glyph box was read off the canvas`).toBeGreaterThan(0);
+
+      for (const row of pixels.rows) {
+        // An unreadable backing store is a failure, not a skip: silently dropping the row would let a tainted
+        // or detached canvas turn the measurement into nothing while the record still looked complete.
+        expect(row.unreadable, `${audit.engine}: the canvas under "${row.text}" could not be read`).toBeUndefined();
+        expect(row.pixels, `${audit.engine}: "${row.text}" sampled an empty box`).toBeGreaterThan(0);
+        expect(row.colours.length, `${audit.engine}: "${row.text}" reported no colours`).toBeGreaterThan(0);
+
+        const modal = row.colours[0];
+        expect(modal, `${audit.engine}: "${row.text}" reported no colours at all`).toBeDefined();
+        if (!modal) continue;
+        const paper = modal.rgb as RGB;
+        const ink = row.darkestByChannelSum as RGB;
+        const ratio = contrastRatio(ink, paper);
+        expect(
+          ratio,
+          `${audit.engine}: "${row.text}" paints rgb(${ink.join(',')}) on rgb(${paper.join(',')}) = ` +
+            `${ratio.toFixed(2)}:1 over ${row.pixels} px, below WCAG 2.2 SC 1.4.3's 4.5:1 for normal text`,
+        ).toBeGreaterThanOrEqual(4.5);
       }
     }
   });
