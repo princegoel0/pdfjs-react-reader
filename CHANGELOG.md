@@ -190,6 +190,94 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   while it would have passed on CI's LF checkout; it reads `\r?\n` now, because an instrument that only works on one
   machine's line endings is the defect it was written to catch.
 
+### Closed in the last pass before the tag (2026-11-11 → 2026-11-21)
+
+- **§5.7's sixth evidence kind is now in the register, and `5/5` stops meaning "complete" (`FR-52`, `FR-58`, #306).**
+  The register modelled five of the six kinds §5.7 lists and the published status table printed `n/5`, so a row read
+  **5/5** — the shape of a fully evidenced requirement — while the sixth, *"the packed npm artifact is tested, not
+  only the repository source"*, was invisible in the one table anybody reads. `EVIDENCE_KINDS` is now a module
+  constant driving both the audit and the emitted table, so the denominator is `/6` and the four rows that cite the
+  artifact read `6/6`. `PACKAGING_REQUIRED` moved out of the per-row loop to an exported map where **each id carries
+  its own reason**, and gained **FR-52** — the export-contract row was outside the set, so it could have reached
+  `met` with no packed-artifact evidence, which is the clause it is made of. It is `partial` today, so the addition
+  reddens nothing: it is the condition publishing must satisfy. Deriving the set from §4's clause text was measured
+  first and rejected: the keyword regex named 10 rows, dropped FR-50 and FR-51 (which both cite the artifact today)
+  and picked up FR-07's devicePixelRatio clause, which concerns no artifact. Three self-test cases, each proven to
+  bite, and the case loop gained a per-case PRD override so the new one is isolated rather than passing beside an
+  unrelated problem.
+- **The two-finger clause is now measured in two engines, because the harness was lying about Firefox (`FR-47`, #290).**
+  `scripts/browser-matrix.mjs` built Firefox's context **without `hasTouch`** on the recorded reasoning that the flag
+  is "a request it ignores". It is not: Firefox launched with `hasTouch: true` answers `typeof Touch === 'function'`
+  and both `new Touch({…})` and `new TouchEvent(…)` succeed, and without it neither constructor exists — so
+  `pinch-vs-pan` had been skipping on an absence the harness created and then reporting that absence as the engine's
+  limit. The row now runs and passes here — `pointer:coarse true, maxTouchPoints 0: spread 3 → 3.37, two-finger drag
+  scrolled to 160 and held 3.37`, cell `14 ok / 2 skipped / 0 failed` — and on the runner the matrix cells moved
+  from 104 ok to **105 ok**. The same probe settled a claim the file carried as a comment and had never measured:
+  `page.touchscreen` exposes **exactly one method, `tap`**, in all three engines, and a tap produced `touchstart`
+  then `touchend` and **no `touchmove`** — so "taps but does not drag" is now a measurement, and no non-CDP
+  instrument for a real one-finger drag exists in any engine. WebKit's remaining skips are its own: no CDP input
+  pipeline, and `new Touch` throws `TypeError: Illegal constructor`.
+- **The contrast of the page's own words is measured off painted pixels, in all three engines (`FR-45`, #299).** The
+  gap said the pixel half "is still not measured" and that `canvas-text-contrast.test.ts` "samples nothing" — both
+  were true, and neither is now. `scripts/a11y-browser-record.mjs` reads the canvas backing store under each
+  `.pjsr-text-layer` span, mapping the CSS box through `canvas.width / rect.width` because the store is sized by the
+  render scale and not by layout, and reports what the engine painted: the distinct colours with their counts and the
+  two extremes by raw channel sum — a crude nomination of an ink and a paper candidate, labelled crude in the
+  instrument so nobody mistakes it for the standard. The WCAG 2.2 SC 1.4.3 arithmetic stays in the test, on the
+  formula that file already pins, so changing the standard reddens a test instead of silently moving a record.
+  Measured over `form-sample.pdf` in chromium 153.0.8010.12, firefox 155.0 and webkit 26.6: 13 spans carry text, 8
+  sampled per engine, backing-store scale 1, and the words paint **rgb(0,0,0) on rgb(255,255,255)** in every engine —
+  the paper is the modal colour of thousands of pixels, not one lucky sample, and the ratio is **21:1** against
+  4.5:1. The recorder refuses to write a record in which an engine that started sampled no glyph box; the test
+  refuses a record with no pixel field, with fewer than three engines, with an unreadable backing store (a failure,
+  not a skip — dropping the row would let a tainted canvas measure nothing while the record still looked complete)
+  or with an empty box. Both refusals proven by re-injection: lightening one row's ink to rgb(200,200,200) failed
+  naming `1.67:1`, emptying the sampling failed naming `no glyph box was read off the canvas`.
+- **Documented performance figures cannot drift from the record any more (`FR-49`, #286).** `check:docs` refuses any
+  `median N ms of K samples` phrase in `ROADMAP.md` that no measure's `detail` in `benchmarks/latest.json` states
+  verbatim, and refuses the file when it stops carrying the record's own `ranAt` date. It caught live drift on its
+  first use: the file quoted *110 ms of five samples (103–116 ms), measured 2026-10-13* while the tracked record read
+  `median 174 ms of 5 samples (144–227 ms)` at `ranAt` 2026-10-28, and profile C's frame peak was 33.3 against the
+  record's 33.4. Both counterfactuals were re-injected and both reddened the gate. The scope is that one phrase shape
+  on purpose — PRD is locked and its bar is a **target** the record does not meet (60 FPS has no instrument at all,
+  because headless has no vsync; the cold page is 174 ms against 100 ms; frame maxima are 16.8 and 33.4 against
+  "no frame exceeds 16.7 ms"), and a rule that refused prose for disagreeing with the bar would redden on the
+  specification. What the bar does not reach stays `FR-49`'s row to carry.
+- **§5.5's stability clause was measured and found not gateable, and that is recorded rather than retried (`FR-50`, #287).**
+  "Stable — relied on by the shell or by the published docs" looks mechanical and is not. Scanning `src/` reports
+  **0 orphans** and passes vacuously, because every published name is *defined* somewhere under `src/`, so "appears in
+  `src/`" is satisfied by the definition alone. Stripping re-export specifier lists changes nothing. Asking the
+  decidable question instead — a module other than the declaring one, or the published docs — reports **68 of 263**
+  stable names relied on by neither, and reading them shows the rule's real subject: they are overwhelmingly *types*
+  (`FormFieldOption`, `LayoutResult`, `DestinationRef`, `PdfPageProps`, `AttachmentsFeatureState`), whose reliance
+  lives in the **consumer's** code, which no scan of this repository can see. A gate here would either prove nothing
+  or refuse 68 legitimately stable names, so the clause stays prose and the three attempts are written down in
+  `ROADMAP.md` so a fourth is not spent rediscovering it.
+- **`DEFAULT_LABELS` stays where it is, and the byte claim behind moving it is false on today's tree (`FR-28`, `FR-52`, #227).**
+  The one breaking change the plan had decided but not taken is **struck for 1.0.0**, on the re-measurement the plan
+  itself asked for. Dropping the name from the root export and rebuilding moved the shell figure **70.06 kB →
+  70.06 kB — unchanged**, because the catalog is not pinned by the barrel: `src/components/labels-context.ts` seeds
+  the context with `createContext<PdfViewerLabels>(DEFAULT_LABELS)`, so a consumer who imports nothing but
+  `PdfViewer` carries the assembled strings whatever root names. `check:maturity` then refuses the ledger entry
+  outright — `DEFAULT_LABELS is recorded as removed and is still published` — because `removed` is evaluated against
+  the union of published entry points and the name remains reachable from `./labels`, which already exists. And
+  `v0.1.2`, the only version anyone could have installed, shipped four entry points with no `DEFAULT_LABELS` in its
+  root barrel, so the withdrawal breaks no installed consumer. Taking it would have spent a published name for zero
+  bytes. Both experimental edits were reverted and the build, `check:maturity` and `npm run size` were re-read green
+  against the committed baseline.
+- **The row boundary now reports a leaked engine session even when the bar reads cold (`FR-48`, #331's instrument).**
+  `disarmTools` returned early whenever nothing was `aria-pressed`, so it said nothing in exactly the case
+  `#319`'s family needs named: the bar's pressed state and the engine's `${type}Editing` class are different things,
+  and a row can leave `inkEditing` on an editor layer with every bar control cold, because the button toggles a React
+  prop while the session lives in the engine's statics. The boundary now answers the question when it finds no
+  pressed button instead of staying silent. Reporting only — clicking the cold control would *arm* it. Verified
+  against a full webkit · desktop cell: `21 ok / 0 failed`, no false reports, and the one line that does print is
+  the already-documented `forced-colours left a tool armed → Highlight from the bar`. **The engine defect behind
+  `#currentDraw` is not fixed and was not patched blind**: three local webkit runs reproduced it nowhere, the
+  runner showed it in two of three, and a guard invented to swallow an uncaught error is the laundering this
+  release's whole evidence chain exists to prevent. CI run 46194619494 (`dev` at `e270232`) is 15/15 green, both
+  matrix cells at `105 ok / 6 skipped / 0 not runnable / 0 failed` with `currentDraw` nowhere in either log.
+
 ## [1.0.0-rc.1] - 2026-11-01
 
 - **Prepared 1.0.0 Release Candidate 1 (`1.0.0-rc.1`) for clean-runner and certification execution (PRD §9, FR-58).**

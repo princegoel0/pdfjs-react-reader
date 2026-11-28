@@ -4879,7 +4879,22 @@ const TOOL_STATE = () => ({
  */
 async function disarmTools(page) {
   const before = await page.evaluate(TOOL_STATE);
-  if (!before.pressed.length) return { disarmed: [], stillArmed: [], panelUsed: false };
+  /*
+   * The early return used to report nothing at all, and that is precisely the case #319's family needs named.
+   * The bar's `aria-pressed` and the engine's `${type}Editing` class are two different states: a row can leave
+   * `inkEditing` on a page's editor layer while every bar control reads cold, because the button toggles a React
+   * prop and the session lives in the engine's own statics. A boundary that only speaks when a button is lit is
+   * blind to the one residue that hands an orphaned `window` listener to the next row — which is why the throw
+   * has always been stamped with a print row that had already finished its own assertions. Reporting is all this
+   * changes: it cannot fix a session the bar no longer names, and clicking the cold control would *arm* it.
+   */
+  if (!before.pressed.length) {
+    return {
+      disarmed: [],
+      stillArmed: before.editing.map((cls) => `layer still ${cls} (no bar control pressed)`),
+      panelUsed: false,
+    };
+  }
   const done = [];
   for (const label of before.pressed) {
     // Re-read before every click: a previous click may have already changed what the bar holds, and these
