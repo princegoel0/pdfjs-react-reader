@@ -2832,6 +2832,25 @@ today's tree**; `DEFAULT_LABELS` moves into `api-maturity.json`'s `removed` ledg
 its superseding note; and the new entry point moves `check:docs`'s subpath count and `check:packaging`'s entry
 list with it, which is the whole argument for having made those derived.
 
+*Measured and struck (2026-11-21).* The lever is **not** taken for `1.0.0`, on three measurements rather than a
+preference — and the re-measurement this paragraph itself demanded is what decided it. **(1) There are no bytes
+to release on today's tree.** Dropping `DEFAULT_LABELS` from the root export and rebuilding moved the shell
+figure **70.06 kB → 70.06 kB**, unchanged, because the catalog is not pinned by the barrel:
+`src/components/labels-context.ts` seeds the context with `createContext<PdfViewerLabels>(DEFAULT_LABELS)`, so a
+consumer who imports nothing but `PdfViewer` carries the assembled strings whatever the root entry names. The
+spike's 844–869 B was measured against a tree without that default. **(2) The ledger cannot express a move
+between entry points.** `check:maturity` refuses `X is recorded as removed and is still published` against the
+*union* of the published entry points, so a name still reachable from `./labels` cannot be recorded as removed at
+all — measured refusal: `FAIL DEFAULT_LABELS is recorded as removed and is still published`, with the companion
+`FAIL … is announced in [1.0.0] and that section does not name it`. Making the ledger per-entry would be a change
+to §5.5's machinery, not to this lever. **(3) It breaks nobody.** `v0.1.2`, the only published version, shipped
+four entry points and no `DEFAULT_LABELS` in its root barrel, so no consumer has ever installed a build where the
+name came from there — which also means §5.5's major-version rule was never really the obstacle this paragraph
+assumed. Striking costs nothing; taking it would have spent a published name for zero bytes. If the labels
+default ever becomes host-supplyable so the context stops seeding it, the byte case returns and #227 reopens with
+a measurement behind it. Both experimental edits were reverted; the tree was rebuilt and `check:maturity` and
+`npm run size` re-read green against the committed baseline.
+
 Five things joined that list from the review of the documents against the code and from the signing work
 it led to. **One is still open — `#141`** — and it is a device and a person rather than a piece of code.
 `#124` and `#143` have since been closed, each recorded below with what closed it; the other two, `#144` and

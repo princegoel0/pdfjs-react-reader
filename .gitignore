@@ -10,5 +10,10 @@ playground/dist/
 # staged. Anything produced here has to be reproduced by a real test or script
 # before its result is relied on.
 .spike/
+# The owner's reference copy of the portable release book. It stays on this machine and out of the
+# repository; publish:preflight reads `git status --porcelain`, so an untracked file at the repo root
+# refuses every preflight run here. Ignored rather than moved or deleted, per his standing instruction
+# that the file itself is not mine to touch.
+portable-release-book.md
 npmToken.md
 .agency/
